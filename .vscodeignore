@@ -1,7 +1,10 @@
 **/*.ts
 .vscode/**
+.github/**
 .git/**
 .gitignore
+.env
+.env.*
 src/**
 scripts/**
 AGENTS.md
@@ -10,6 +13,8 @@ tsconfig.json
 package-lock.json
 *.vsix
 ws/**
+freellmapi
+freellmapi/**
 # Only compiled JavaScript and the build stamp ship; the rest of build/ holds
 # local artifacts (build counter, VSIX files, scratch notes). The re-includes
 # are explicit because a negated directory glob would also pull the source maps

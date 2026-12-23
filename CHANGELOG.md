@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0 - 2026-12-23
+
+### Changes
+
+- promoted the extension out of preview
+  The Marketplace build is now listed as stable and uses only stable VS Code
+  APIs. Native collapsible reasoning remains available in the full VSIX
+  attached to this release.
+
 ## 0.3.0 - 2026-11-25
 
 ### Features

@@ -38,7 +38,7 @@ Either way, restart VS Code after installing the first time — a window reload 
 
 ## Features
 
-- **Native model picker** — every model in `GET /v1/models` is listed, including models that currently need a provider key, are disabled, or have exhausted their quota. Status is shown in the picker detail and tooltip.
+- **Native model picker** — models from `GET /v1/models` are listed in the picker, ready models first, with status shown in the detail and tooltip. By default only models the gateway can serve right now are offered; turn on `freellmapi.showUnavailableModels` to also list models that need a provider key or have exhausted their quota. Current gateways omit disabled and retired models from the catalog entirely.
 - **Instant picker on startup** — the last catalog is cached in global storage, so the model list is already there while VS Code restores the window and the chat session starts; it is revalidated in the background.
 - **Streaming chat** — text, reasoning (`reasoning_content`), usage, and tool calls stream into VS Code Chat.
 - **Tool calling** — VS Code tools are converted to the OpenAI tool schema; tool names are sanitized and mapped back to the original names.
@@ -107,14 +107,14 @@ The status bar item shows `no key`, `offline`, loading, `no models`, or ready. C
 
 ## Model statuses
 
-The picker shows the gateway's state rather than hiding entries:
+With `freellmapi.showUnavailableModels` enabled, the picker shows the gateway's state instead of hiding unavailable entries:
 
 | Detail | Meaning |
 | --- | --- |
 | `Router` | `auto`, `fusion`, or `auto:<profile>` entry managed by FreeLLMAPI. |
 | `Needs provider key` | A provider key for this model is missing in the FreeLLMAPI dashboard. |
 | `Quota exhausted` | The provider's free quota is exhausted for now. |
-| `Disabled` | The model is disabled in FreeLLMAPI. |
+| `Disabled` | The model is disabled in FreeLLMAPI. Older gateways list disabled models; current gateways omit disabled and retired models from `/v1/models`. |
 | `No routable models` | The router entry has no usable upstream model. |
 | `Unavailable` | The gateway reports the model as unavailable for another reason. |
 | *no detail* | Ready to use. |
@@ -182,7 +182,7 @@ The extension emits a visible fallback part when the gateway returns no content,
 
 **Reasoning arrives as normal text**
 
-Reasoning is streamed through `LanguageModelThinkingPart`, which is still a proposed API. The Marketplace build therefore ships without it and renders reasoning as plain text; the log explains this once per session (`Reasoning is streamed as plain text: …`). Install the full VSIX from the matching GitHub Release to get native collapsible reasoning in a development build. A future stable VS Code release will make this switch unnecessary.
+Reasoning is streamed through `LanguageModelThinkingPart`, which is still a proposed API. The Marketplace build therefore ships without it and renders reasoning as plain text; the log explains this once per session (`Reasoning is streamed as plain text: …`). Install the full VSIX from the matching GitHub Release to get native collapsible reasoning. A future stable VS Code release will make this switch unnecessary.
 
 ## Privacy
 

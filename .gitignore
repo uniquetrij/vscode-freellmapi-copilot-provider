@@ -1,7 +1,10 @@
 node_modules/
 build/
+/freellmapi/
 ws/
 *.vsix
 *.log
+.env
+.env.*
 .DS_Store
 Thumbs.db
